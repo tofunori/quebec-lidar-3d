@@ -1,0 +1,627 @@
+[
+  {
+    "st_id": "78_1840",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2345522F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2355522F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2365522F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "78_1841",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2345523F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2345524F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2345525F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2355523F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2355524F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2355525F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2365523F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2365524F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2365525F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "78_1842",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2345526F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2345527F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2345528F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2355526F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2355527F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2355528F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2365526F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2365527F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2365528F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "78_1843",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2345529F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2345530F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2345531F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2355529F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2355530F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2355531F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2365529F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2365530F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2365531F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "78_1844",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2345532F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2345533F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2345534F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2355532F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2355533F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2355534F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2365532F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2365533F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2365534F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "78_1845",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2345535F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2345536F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2345537F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2355535F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2355536F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2355537F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2365535F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2365536F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2365537F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "78_1846",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2345538F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2355538F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2365538F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "79_1840",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2375522F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2385522F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2395522F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "79_1841",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2375523F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2375524F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2375525F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2385523F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2385524F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2385525F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2395523F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2395524F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2395525F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "79_1842",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2375526F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2375527F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2375528F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2385526F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2385527F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2385528F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2395526F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2395527F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2395528F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "79_1843",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2375529F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2375530F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2375531F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2385529F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2385530F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2385531F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2395529F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2395530F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2395531F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "79_1844",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2375532F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2375533F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2375534F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2385532F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2385533F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2385534F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2395532F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2395533F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2395534F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "79_1845",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2375535F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2375536F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2375537F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2385535F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2385536F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2385537F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2395535F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2395536F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2395537F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "79_1846",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2375538F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2385538F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2395538F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "80_1840",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2405522F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2415522F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2425522F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "80_1841",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2405523F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2405524F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2405525F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2415523F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2415524F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2415525F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2425523F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2425524F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2425525F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "80_1842",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2405526F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2405527F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2405528F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2415526F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2415527F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2415528F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2425526F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2425527F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2425528F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "80_1843",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2405529F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2405530F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2405531F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2415529F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2415530F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2415531F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2425529F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2425530F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2425531F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "80_1844",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2405532F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2405533F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2405534F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2415532F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2415533F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2415534F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2425532F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2425533F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2425534F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "80_1845",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2405535F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2405536F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2405537F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2415535F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2415536F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2415537F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2425535F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2425536F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2425537F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "80_1846",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2405538F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2415538F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2425538F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "81_1840",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2435522F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2445522F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2455522F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "81_1841",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2435523F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2435524F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2435525F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2445523F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2445524F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2445525F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2455523F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2455524F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2455525F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "81_1842",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2435526F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2435527F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2435528F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2445526F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2445527F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2445528F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2455526F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2455527F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2455528F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "81_1843",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2435529F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2435530F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2435531F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2445529F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2445530F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2445531F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2455529F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2455530F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2455531F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "81_1844",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2435532F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2435533F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2435534F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2445532F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2445533F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2445534F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2455532F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2455533F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2455534F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "81_1845",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2435535F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2435536F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2435537F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2445535F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2445536F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2445537F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2455535F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2455536F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2455537F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "81_1846",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2435538F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2445538F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2455538F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "82_1840",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2465522F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2475522F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2485522F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "82_1841",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2465523F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2465524F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2465525F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2475523F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2475524F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2475525F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2485523F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2485524F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2485525F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "82_1842",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2465526F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2465527F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2465528F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2475526F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2475527F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2475528F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2485526F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2485527F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2485528F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "82_1843",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2465529F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2465530F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2465531F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2475529F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2475530F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2475531F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2485529F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2485530F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2485531F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "82_1844",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2465532F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2465533F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2465534F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2475532F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2475533F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2475534F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2485532F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2485533F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2485534F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "82_1845",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2465535F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2465536F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2465537F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2475535F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2475536F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2475537F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2485535F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2485536F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2485537F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "82_1846",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2465538F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2475538F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2485538F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "83_1840",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2495522F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2505522F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "83_1841",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2495523F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2495524F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2495525F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2505523F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2505524F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2505525F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "83_1842",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2495526F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2495527F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2495528F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2505526F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2505527F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2505528F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "83_1843",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2495529F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2495530F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2495531F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2505529F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2505530F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2505531F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "83_1844",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2495532F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2495533F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2495534F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2505532F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2505533F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2505534F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "83_1845",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2495535F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2495536F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2495537F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2505535F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2505536F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2505537F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  },
+  {
+    "st_id": "83_1846",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2495538F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/chibougamau/19_2505538F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau/ref/chibougamau_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/chibougamau",
+    "epsg": 2950
+  }
+]

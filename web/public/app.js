@@ -1,0 +1,448 @@
+import { PointCloudViewer } from "/viewer3d.js";
+
+const R2_BASE = "https://lidar3d-data.thierrystpierre.com";
+
+const LAYER_GROUPS = [
+  {
+    title: "Haute résolution 1 m (échelle de l\x27arbre)",
+    items: [
+      { id: "chm_1m",  label: "Canopée 1 m",  sub: "nDSM / CHM", unit: "m", grad: "linear-gradient(90deg,#121622,#231e52,#20528a,#189286,#48c662,#b8e84c,#f8f9a5)" },
+      { id: "dtm_1m",  label: "Terrain 1 m",  sub: "DTM + ombrage", unit: "m", grad: "linear-gradient(90deg,#203e5f,#2e7262,#7ca65e,#ceba74,#b07656,#fafafa)" }
+    ]
+  },
+  {
+    title: "Structure verticale 10 m (NASA WERK)",
+    items: [
+      { id: "p95_10m", label: "Hauteur P95",  sub: "95e percentile", unit: "m", grad: "linear-gradient(90deg,#121622,#231e52,#20528a,#189286,#48c662,#b8e84c,#f8f9a5)" },
+      { id: "p50_10m", label: "Hauteur P50",  sub: "Médiane 1ers ret.", unit: "m", grad: "linear-gradient(90deg,#121622,#231e52,#20528a,#189286,#48c662,#b8e84c,#f8f9a5)" },
+      { id: "std_10m", label: "Complexité σ", sub: "Écart-type haut.", unit: "m", grad: "linear-gradient(90deg,#121224,#4c1c8e,#a83494,#ee7a56,#fcec8e)" },
+      { id: "cc6_10m", label: "Couvert ≥2 m", sub: "CC6 (1ers ret.)", unit: "%", grad: "linear-gradient(90deg,#141822,#183e4e,#1c7660,#4ab058,#c0ee70)" }
+    ]
+  },
+  {
+    title: "Combustibles feu de forêt (strates)",
+    items: [
+      { id: "cc4_10m", label: "Échelle 2–4 m", sub: "Ladder fuels CC4", unit: "%", grad: "linear-gradient(90deg,#12101c,#441454,#9e2a62,#e25c34,#fcb230,#fff5b4)" },
+      { id: "cc5_10m", label: "Strate 4–8 m",  sub: "Interméd. CC5", unit: "%", grad: "linear-gradient(90deg,#12101c,#441454,#9e2a62,#e25c34,#fcb230,#fff5b4)" }
+    ]
+  },
+  {
+    title: "Topographie, bâti & métadonnées",
+    items: [
+      { id: "slp_10m", label: "Pente",         sub: "Degrés (SLP)", unit: "°", grad: "linear-gradient(90deg,#100e1a,#521870,#ac3070,#f06c48,#fce898)" },
+      { id: "asp_10m", label: "Orientation",   sub: "Azimut (ASP)", unit: "°", grad: "linear-gradient(90deg,#3880e0,#48c494,#f2a848,#c44e94,#3880e0)" },
+      { id: "fbf_10m", label: "Bâtiments",     sub: "Fraction (FBF)", unit: "frac", grad: "linear-gradient(90deg,#141822,#5ca8ff,#bae0ff,#ffffff)" },
+      { id: "year_10m",label: "Année LiDAR",   sub: "Campagne MRNF", unit: "an", grad: "linear-gradient(90deg,#3a5cbc,#2ebaa2,#f8ce48)" }
+    ]
+  }
+];
+
+const SEASON_LABELS = { 1: "Printemps", 2: "Été (leaf-on)", 3: "Automne", 4: "Mixte" };
+
+const state = {
+  catalog: null,
+  zoneId: null,
+  layerId: "chm_1m",
+  opacity: 0.90,
+  terrain3d: true,
+  basemap: "satellite",
+  inspectCubes: {},
+  markers: [],
+  viewer3d: null,
+  hoverInspect: true
+};
+
+const $ = (id) => document.getElementById(id);
+
+function setStatus(msg) {
+  $("status-text").textContent = msg;
+}
+
+function lonLatToMercator(lon, lat) {
+  const x = lon * 20037508.34 / 180.0;
+  const y = Math.log(Math.tan((90.0 + lat) * Math.PI / 360.0)) / (Math.PI / 180.0) * 20037508.34 / 180.0;
+  return [x, y];
+}
+
+// Initialize MapLibre GL map
+const map = new maplibregl.Map({
+  container: "map",
+  style: {
+    version: 8,
+    sources: {
+      "sat": {
+        type: "raster",
+        tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
+        tileSize: 256,
+        attribution: "Esri World Imagery"
+      },
+      "dark": {
+        type: "raster",
+        tiles: ["https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png"],
+        tileSize: 256,
+        attribution: "CARTO"
+      },
+      "aws-terrarium": {
+        type: "raster-dem",
+        tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],
+        encoding: "terrarium",
+        tileSize: 256,
+        maxzoom: 14
+      }
+    },
+    layers: [
+      { id: "basemap-sat", type: "raster", source: "sat", layout: { visibility: "visible" } },
+      { id: "basemap-dark", type: "raster", source: "dark", layout: { visibility: "none" } }
+    ],
+    terrain: { source: "aws-terrarium", exaggeration: 1.4 }
+  },
+  center: [-72.92, 46.715],
+  zoom: 11.4,
+  pitch: 52,
+  bearing: -18,
+  maxPitch: 75
+});
+
+map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-right");
+map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-right");
+
+function buildLayerButtons() {
+  const host = $("layer-groups");
+  host.innerHTML = "";
+  for (const grp of LAYER_GROUPS) {
+    const t = document.createElement("div");
+    t.className = "layer-grp-title";
+    t.textContent = grp.title;
+    host.appendChild(t);
+    const grid = document.createElement("div");
+    grid.className = "layer-grid";
+    for (const item of grp.items) {
+      const btn = document.createElement("button");
+      btn.className = "layer-btn" + (item.id === state.layerId ? " active" : "");
+      btn.dataset.layer = item.id;
+      btn.innerHTML = `${item.label}<small>${item.sub}</small>`;
+      btn.addEventListener("click", () => selectLayer(item.id));
+      grid.appendChild(btn);
+    }
+    host.appendChild(grid);
+  }
+}
+
+function findLayerMeta(id) {
+  for (const g of LAYER_GROUPS) {
+    for (const it of g.items) if (it.id === id) return it;
+  }
+  return LAYER_GROUPS[0].items[0];
+}
+
+function updateLegend() {
+  const z = state.catalog.zones[state.zoneId];
+  const lspec = z.web_layers[state.layerId];
+  const lmeta = findLayerMeta(state.layerId);
+  $("legend-title").textContent = `${lmeta.label} (${lmeta.sub})`;
+  $("legend-unit").textContent = lmeta.unit;
+  $("legend-bar").style.background = lmeta.grad;
+  const lo = lspec.min, hi = lspec.max;
+  $("legend-min").textContent = lo;
+  $("legend-mid").textContent = Math.round((lo + hi) * 5) / 10;
+  $("legend-max").textContent = hi;
+}
+
+function applyOverlay() {
+  const z = state.catalog.zones[state.zoneId];
+  const lspec = z.web_layers[state.layerId];
+  if (map.getLayer("qc3d-overlay-layer")) map.removeLayer("qc3d-overlay-layer");
+  if (map.getSource("qc3d-overlay")) map.removeSource("qc3d-overlay");
+
+  map.addSource("qc3d-overlay", {
+    type: "image",
+    url: lspec.url,
+    coordinates: z.coordinates_wgs84
+  });
+  map.addLayer({
+    id: "qc3d-overlay-layer",
+    type: "raster",
+    source: "qc3d-overlay",
+    paint: {
+      "raster-opacity": state.opacity,
+      "raster-fade-duration": 180
+    }
+  });
+  updateLegend();
+}
+
+function selectLayer(layerId) {
+  state.layerId = layerId;
+  document.querySelectorAll(".layer-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.layer === layerId);
+  });
+  applyOverlay();
+}
+
+async function ensureInspectCube(zoneId) {
+  if (state.inspectCubes[zoneId]) return state.inspectCubes[zoneId];
+  const info = state.catalog.zones[zoneId].inspect;
+  const res = await fetch(info.url);
+  const ds = new DecompressionStream("gzip");
+  const ab = await new Response(res.body.pipeThrough(ds)).arrayBuffer();
+  const arr = new Int16Array(ab);
+  const cube = { ...info, data: arr };
+  state.inspectCubes[zoneId] = cube;
+  return cube;
+}
+
+function sampleInspect(zoneId, lon, lat) {
+  const cube = state.inspectCubes[zoneId];
+  if (!cube) return null;
+  const [mx, my] = lonLatToMercator(lon, lat);
+  const [x0, y0, x1, y1] = cube.mercator_bbox;
+  if (mx < x0 || mx > x1 || my < y0 || my > y1) return null;
+  const col = Math.floor((mx - x0) / (x1 - x0) * cube.width);
+  const row = Math.floor((y1 - my) / (y1 - y0) * cube.height);
+  if (col < 0 || col >= cube.width || row < 0 || row >= cube.height) return null;
+  const plane = cube.width * cube.height;
+  const idx = row * cube.width + col;
+  const out = {};
+  for (let c = 0; c < cube.channels.length; c++) {
+    const raw = cube.data[c * plane + idx];
+    const ch = cube.channels[c];
+    out[ch.name] = (raw === cube.nodata) ? null : (raw / ch.scale);
+  }
+  if (out.DTM === null) return null;
+  return out;
+}
+
+function renderProfileSvg(v) {
+  const svg = $("profile-svg");
+  const keys = ["P10", "P25", "P50", "P75", "P90", "P95", "P99"];
+  const vals = keys.map((k) => v[k] ?? 0);
+  const maxH = Math.max(20, ...vals, 5);
+  const W = 280, H = 128, padL = 28, padR = 10, padT = 12, padB = 22;
+  const pw = W - padL - padR, ph = H - padT - padB;
+
+  let html = "";
+  for (const hTick of [0, Math.round(maxH / 2), Math.round(maxH)]) {
+    const y = padT + ph * (1 - hTick / maxH);
+    html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,0.08)" />`;
+    html += `<text x="${padL - 4}" y="${y + 3}" text-anchor="end" fill="#8895a8" font-size="9" font-family="JetBrains Mono">${hTick}</text>`;
+  }
+
+  const pts = vals.map((val, i) => {
+    const x = padL + (i / (keys.length - 1)) * pw;
+    const y = padT + ph * (1 - Math.max(0, val) / maxH);
+    return [x, y, val];
+  });
+  const area = `M ${pts[0][0]} ${padT + ph} ` + pts.map((p) => `L ${p[0]} ${p[1]}`).join(" ") + ` L ${pts[pts.length - 1][0]} ${padT + ph} Z`;
+  const line = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p[0]} ${p[1]}`).join(" ");
+
+  html += `<defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#42e88a" stop-opacity="0.55"/><stop offset="100%" stop-color="#5b2c98" stop-opacity="0.06"/></linearGradient></defs>`;
+  html += `<path d="${area}" fill="url(#pg)" />`;
+  html += `<path d="${line}" fill="none" stroke="#42e88a" stroke-width="2.2" />`;
+  pts.forEach((p, i) => {
+    html += `<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#fff" stroke="#42e88a" stroke-width="1.5" />`;
+    html += `<text x="${p[0]}" y="${H - 6}" text-anchor="middle" fill="#9aa4b5" font-size="8.5" font-family="JetBrains Mono">${keys[i]}</text>`;
+  });
+  svg.innerHTML = html;
+}
+
+function updateInspector(lon, lat) {
+  const v = sampleInspect(state.zoneId, lon, lat);
+  if (!v) return;
+  $("inspect-hint").classList.add("hidden");
+  $("inspect-body").classList.remove("hidden");
+
+  $("ins-coords").textContent = `${lat.toFixed(5)}° N, ${Math.abs(lon).toFixed(5)}° O`;
+  $("ins-dtm").textContent = `${v.DTM.toFixed(1)} m`;
+  $("ins-chm").textContent = v.nDSM !== null ? `${v.nDSM.toFixed(1)} m` : "—";
+  $("ins-slp").textContent = `${(v.SLP ?? 0).toFixed(1)}° / ${Math.round(v.ASP ?? 0)}°`;
+  $("ins-fbf").textContent = `${((v.FBF ?? 0) * 100).toFixed(1)} %`;
+  $("ins-std").textContent = `σ = ${(v.STD ?? 0).toFixed(2)} m`;
+
+  renderProfileSvg(v);
+
+  const cc6 = v.CC6 ?? 0, cc5 = v.CC5 ?? 0, cc4 = v.CC4 ?? 0;
+  $("bar-cc6").style.width = `${Math.min(100, cc6)}%`;
+  $("bar-cc5").style.width = `${Math.min(100, cc5)}%`;
+  $("bar-cc4").style.width = `${Math.min(100, cc4)}%`;
+  $("val-cc6").textContent = `${cc6.toFixed(0)} %`;
+  $("val-cc5").textContent = `${cc5.toFixed(0)} %`;
+  $("val-cc4").textContent = `${cc4.toFixed(0)} %`;
+
+  // Qualitative vertical fuel continuity indicator
+  const badge = $("ins-fuel-badge");
+  if (cc4 >= 12 && cc6 >= 45) {
+    badge.textContent = "Continuité élevée";
+    badge.className = "fuel-badge fuel-high";
+  } else if ((cc4 >= 5 || cc5 >= 15) && cc6 >= 25) {
+    badge.textContent = "Continuité modérée";
+    badge.className = "fuel-badge fuel-mod";
+  } else {
+    badge.textContent = "Continuité faible";
+    badge.className = "fuel-badge fuel-low";
+  }
+
+  const yr = v.YEAR ? Math.round(v.YEAR) : "—";
+  const sn = SEASON_LABELS[Math.round(v.SEASON || 0)] || "—";
+  $("ins-meta").textContent = `Acquisition : ${yr} · Saison : ${sn} · P95=${(v.P95 ?? 0).toFixed(1)} m`;
+}
+
+async function selectZone(zoneId, fly = true) {
+  state.zoneId = zoneId;
+  const z = state.catalog.zones[zoneId];
+  document.querySelectorAll(".zone-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.zone === zoneId);
+  });
+
+  const qa10 = z.qa_checks["10m"];
+  $("zone-summary").innerHTML =
+    `<b>${z.n_tiles_1km} km²</b> · ${z.n_buildings.toLocaleString("fr-CA")} bâtiments · ` +
+    `P95 méd. <b>${qa10.p95_median_m} m</b> · Couvert ≥2 m <b>${qa10.cc6_ge2m_mean_pct} %</b> · ` +
+    `Années ${z.year_range[0]}–${z.year_range[1]}`;
+
+  $("link-stac").href = z.stac_item_url;
+  $("link-qa").href = `${R2_BASE}/${zoneId}/qa_report.json`;
+  $("link-copc").href = z.scene3d.url_copc;
+
+  applyOverlay();
+
+  if (fly) {
+    const c = z.coordinates_wgs84;
+    const lon = (c[0][0] + c[2][0]) / 2;
+    const lat = (c[0][1] + c[2][1]) / 2;
+    map.flyTo({ center: [lon, lat], zoom: zoneId === "mauricie" ? 11.7 : 11.1, pitch: state.terrain3d ? 54 : 0, bearing: -16, speed: 1.3 });
+  }
+
+  setStatus(`Chargement du cube vertical ${z.label}…`);
+  await ensureInspectCube(zoneId);
+  setStatus(`${z.label} prêt · 55 COG (1 m / 10 m / 30 m) + scène 3D`);
+}
+
+function addWuiMarkers() {
+  state.markers.forEach((m) => m.remove());
+  state.markers = [];
+  for (const [zid, z] of Object.entries(state.catalog.zones)) {
+    if (!z.scene3d) continue;
+    const el = document.createElement("button");
+    el.className = "wui-marker";
+    el.textContent = `✦ Scène 3D WUI · ${z.short_label}`;
+    el.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      open3DModal(zid);
+    });
+    const mk = new maplibregl.Marker({ element: el })
+      .setLngLat(z.scene3d.center_wgs84)
+      .addTo(map);
+    state.markers.push(mk);
+  }
+}
+
+async function open3DModal(zoneId) {
+  const modal = $("modal-3d");
+  modal.classList.remove("hidden");
+  $("v3d-scene-select").value = zoneId;
+  const z = state.catalog.zones[zoneId];
+  const meta = z.scene3d;
+  $("v3d-title").textContent = `${z.label} — Interface forêt-urbain (${meta.window_m} × ${meta.window_m} m)`;
+  $("v3d-stats").textContent =
+    `${meta.n_points_web.toLocaleString("fr-CA")} points WebGL (sur ${meta.n_points_raw.toLocaleString("fr-CA")}) · ` +
+    `${meta.n_building_points.toLocaleString("fr-CA")} points bâtiments · P99 canopée ${meta.hag_p99_m} m`;
+  $("v3d-download-copc").href = meta.url_copc;
+
+  if (!state.viewer3d) {
+    state.viewer3d = new PointCloudViewer($("canvas-3d-host"));
+  }
+  const loader = $("v3d-loading");
+  loader.classList.remove("hidden");
+  try {
+    await state.viewer3d.loadScene(meta, (m) => { $("v3d-loading-msg").textContent = m; });
+    state.viewer3d.setPointSize(parseFloat($("v3d-ptsize").value));
+    state.viewer3d.setZExag(parseFloat($("v3d-zexag").value));
+  } catch (e) {
+    $("v3d-loading-msg").textContent = `Erreur de chargement 3D : ${e.message}`;
+    return;
+  }
+  loader.classList.add("hidden");
+}
+
+async function boot() {
+  buildLayerButtons();
+
+  // Wire controls
+  $("opacity-slider").addEventListener("input", (e) => {
+    state.opacity = parseInt(e.target.value, 10) / 100;
+    $("opacity-val").textContent = `${e.target.value} %`;
+    if (map.getLayer("qc3d-overlay-layer")) {
+      map.setPaintProperty("qc3d-overlay-layer", "raster-opacity", state.opacity);
+    }
+  });
+
+  $("btn-terrain-3d").addEventListener("click", (e) => {
+    state.terrain3d = !state.terrain3d;
+    e.target.classList.toggle("active", state.terrain3d);
+    map.setTerrain(state.terrain3d ? { source: "aws-terrarium", exaggeration: 1.4 } : null);
+    map.easeTo({ pitch: state.terrain3d ? 54 : 0, duration: 600 });
+  });
+
+  $("btn-basemap").addEventListener("click", (e) => {
+    state.basemap = state.basemap === "satellite" ? "dark" : "satellite";
+    e.target.textContent = state.basemap === "satellite" ? "Satellite" : "Fond sombre";
+    map.setLayoutProperty("basemap-sat", "visibility", state.basemap === "satellite" ? "visible" : "none");
+    map.setLayoutProperty("basemap-dark", "visibility", state.basemap === "dark" ? "visible" : "none");
+  });
+
+  $("chk-hover").addEventListener("change", (e) => { state.hoverInspect = e.target.checked; });
+  $("btn-open-3d").addEventListener("click", () => open3DModal(state.zoneId));
+  $("btn-close-3d").addEventListener("click", () => $("modal-3d").classList.add("hidden"));
+  $("v3d-scene-select").addEventListener("change", (e) => open3DModal(e.target.value));
+
+  document.querySelectorAll(".pal-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll(".pal-btn").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      if (state.viewer3d) state.viewer3d.setMode(b.dataset.mode);
+    });
+  });
+  $("v3d-ptsize").addEventListener("input", (e) => {
+    $("v3d-ptsize-val").textContent = parseFloat(e.target.value).toFixed(1);
+    if (state.viewer3d) state.viewer3d.setPointSize(parseFloat(e.target.value));
+  });
+  $("v3d-zexag").addEventListener("input", (e) => {
+    $("v3d-zexag-val").textContent = `${parseFloat(e.target.value).toFixed(1)}×`;
+    if (state.viewer3d) state.viewer3d.setZExag(parseFloat(e.target.value));
+  });
+  document.querySelectorAll(".cam-btn").forEach((b) => {
+    b.addEventListener("click", () => { if (state.viewer3d) state.viewer3d.setCamera(b.dataset.cam); });
+  });
+
+  map.on("click", (e) => updateInspector(e.lngLat.lng, e.lngLat.lat));
+  map.on("mousemove", (e) => { if (state.hoverInspect) updateInspector(e.lngLat.lng, e.lngLat.lat); });
+
+  // Fetch live R2 pilot catalog
+  const res = await fetch(`${R2_BASE}/catalog.json?v=${Date.now()}`);
+  state.catalog = await res.json();
+
+  const zHost = $("zone-tabs");
+  const zSel = $("v3d-scene-select");
+  zHost.innerHTML = "";
+  zSel.innerHTML = "";
+  const zIds = Object.keys(state.catalog.zones);
+  for (const zid of zIds) {
+    const z = state.catalog.zones[zid];
+    const btn = document.createElement("button");
+    btn.className = "zone-btn";
+    btn.dataset.zone = zid;
+    btn.innerHTML = `<strong>${z.short_label}</strong><span>${z.density_label}</span>`;
+    btn.addEventListener("click", () => selectZone(zid, true));
+    zHost.appendChild(btn);
+
+    const opt = document.createElement("option");
+    opt.value = zid;
+    opt.textContent = z.label;
+    zSel.appendChild(opt);
+  }
+
+  addWuiMarkers();
+  await selectZone(zIds[0], true);
+}
+
+map.on("load", boot);

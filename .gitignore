@@ -1,0 +1,12 @@
+raw_laz/
+data_ref/
+outputs/
+logs/
+.venv/
+__pycache__/
+*.pyc
+*.tif
+*.laz
+*.las
+*.gpkg
+*.zip

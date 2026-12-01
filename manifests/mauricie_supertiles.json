@@ -1,0 +1,294 @@
+[
+  {
+    "st_id": "114_1723",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3435170F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3435171F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3445170F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3445171F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie/ref/mauricie_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie",
+    "epsg": 2950
+  },
+  {
+    "st_id": "114_1724",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3435172F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3435173F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3435174F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3445172F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3445173F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3445174F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie/ref/mauricie_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie",
+    "epsg": 2950
+  },
+  {
+    "st_id": "114_1725",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3435175F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3435176F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3435177F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3445175F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3445176F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3445177F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie/ref/mauricie_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie",
+    "epsg": 2950
+  },
+  {
+    "st_id": "114_1726",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3435178F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3435179F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3435180F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3445178F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3445179F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3445180F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie/ref/mauricie_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie",
+    "epsg": 2950
+  },
+  {
+    "st_id": "115_1723",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3455170F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3455171F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3465170F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3465171F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3475170F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3475171F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie/ref/mauricie_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie",
+    "epsg": 2950
+  },
+  {
+    "st_id": "115_1724",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3455172F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3455173F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3455174F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3465172F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3465173F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3465174F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3475172F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3475173F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3475174F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie/ref/mauricie_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie",
+    "epsg": 2950
+  },
+  {
+    "st_id": "115_1725",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3455175F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3455176F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3455177F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3465175F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3465176F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3465177F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3475175F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3475176F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3475177F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie/ref/mauricie_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie",
+    "epsg": 2950
+  },
+  {
+    "st_id": "115_1726",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3455178F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3455179F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3455180F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3465178F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3465179F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3465180F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3475178F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3475179F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3475180F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie/ref/mauricie_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie",
+    "epsg": 2950
+  },
+  {
+    "st_id": "116_1723",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3485170F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3485171F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3495170F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3495171F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3505170F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3505171F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie/ref/mauricie_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie",
+    "epsg": 2950
+  },
+  {
+    "st_id": "116_1724",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3485172F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3485173F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3485174F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3495172F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3495173F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3495174F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3505172F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3505173F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3505174F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie/ref/mauricie_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie",
+    "epsg": 2950
+  },
+  {
+    "st_id": "116_1725",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3485175F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3485176F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3485177F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3495175F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3495176F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3495177F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3505177F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3505175F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3505176F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie/ref/mauricie_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie",
+    "epsg": 2950
+  },
+  {
+    "st_id": "116_1726",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3485178F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3485179F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3485180F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3495178F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3495179F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3495180F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3505178F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3505179F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/21_3505180F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie/ref/mauricie_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie",
+    "epsg": 2950
+  },
+  {
+    "st_id": "117_1723",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3515170F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3515171F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3525170F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3525171F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3535170F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3535171F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie/ref/mauricie_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie",
+    "epsg": 2950
+  },
+  {
+    "st_id": "117_1724",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3515172F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3515173F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3515174F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3525172F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3525173F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3525174F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3535172F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3535173F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3535174F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie/ref/mauricie_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie",
+    "epsg": 2950
+  },
+  {
+    "st_id": "117_1725",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3515175F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3515176F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3515177F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3525175F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3525176F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3525177F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3535175F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3535176F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3535177F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie/ref/mauricie_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie",
+    "epsg": 2950
+  },
+  {
+    "st_id": "117_1726",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3515178F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3515179F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3515180F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3525178F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3525179F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3525180F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3535178F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3535179F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3535180F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie/ref/mauricie_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie",
+    "epsg": 2950
+  },
+  {
+    "st_id": "118_1723",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3545170F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3545171F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie/ref/mauricie_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie",
+    "epsg": 2950
+  },
+  {
+    "st_id": "118_1724",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3545172F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3545173F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3545174F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie/ref/mauricie_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie",
+    "epsg": 2950
+  },
+  {
+    "st_id": "118_1725",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3545175F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3545176F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3545177F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie/ref/mauricie_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie",
+    "epsg": 2950
+  },
+  {
+    "st_id": "118_1726",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3545178F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3545179F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/mauricie/22_3545180F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie/ref/mauricie_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/mauricie",
+    "epsg": 2950
+  }
+]
