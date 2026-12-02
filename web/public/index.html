@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link href="https://unpkg.com/maplibre-gl@5.2.0/dist/maplibre-gl.css" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=9" />
+  <link rel="stylesheet" href="/styles.css?v=10" />
   <script src="https://unpkg.com/maplibre-gl@5.2.0/dist/maplibre-gl.js"></script>
   <script type="importmap">
     {
@@ -43,6 +43,7 @@
     <button id="btn-mobile-layers" class="pill-btn mobile-only" title="Couches et zones">☰ Couches</button>
     <button id="btn-terrain-3d" class="pill-btn active desktop-only" title="Activer/désactiver le relief 3D incliné">Relief 3D</button>
     <button id="btn-basemap" class="pill-btn desktop-only" title="Basculer fond satellite / sombre">Satellite</button>
+    <button id="btn-open-twin" class="pill-btn accent" title="Jumeau Numérique 3D : 906 bâtiments extrudés, 8 057 arbres cliquables et streaming multi-LOD 10 M pts">🏛 <span class="lbl-full">Jumeau 3D UQTR</span><span class="lbl-short">UQTR</span></button>
     <button id="btn-pick-square" class="pill-btn" title="Cliquer n'importe quel carré 1,2 km sur la carte pour l'ouvrir en 3D">⊞ <span class="lbl-full">Carré → 3D</span><span class="lbl-short">Carré</span></button>
     <button id="btn-open-3d" class="pill-btn accent" title="Ouvrir la visionneuse WebGL du nuage de points 3D (style NASA)">
       ✦ <span class="lbl-full">Nuage 3D (WUI)</span><span class="lbl-short">3D</span>
@@ -218,6 +219,12 @@
         <button data-mode="elev" class="pal-btn">Topographie (Altitude Z)</button>
         <button data-mode="intensity" class="pal-btn">Intensité LiDAR</button>
       </div>
+      
+      <div id="v3d-twin-row" class="v3d-twin-row hidden">
+        <label class="toggle-mini"><input id="chk-twin-bldg" type="checkbox" checked /><span>Bâtiments 3D (906)</span></label>
+        <label class="toggle-mini"><input id="chk-twin-wui" type="checkbox" /><span>Arbres WUI &lt;15 m</span></label>
+        <div id="v3d-lod-pill" class="mono-val" style="color:#7ef7b4">LOD0 : 1,0 M pts</div>
+      </div>
       <div id="v3d-style-row" class="v3d-cameras hidden">
         <button id="btn-style-mesh" class="cam-btn active" style="grid-column:span 2">Surface 3D ombrée</button>
         <button id="btn-style-pts" class="cam-btn">Points</button>
@@ -257,12 +264,23 @@
       <a id="v3d-download-copc-m" class="pill-btn ghost mobile-only" style="text-align:center" href="#" target="_blank" rel="noopener">↓ Télécharger COPC.LAZ</a>
     </div>
 
+    
+    <!-- Clickable Tree / Building Inspector Card (Jumeau 3D UQTR) -->
+    <div id="v3d-pick-card" class="hud v3d-pick-card hidden">
+      <div class="row-between">
+        <span id="pick-kicker" class="sec-label" style="margin:0;color:#7ef7b4">ARBRE INDIVIDUEL</span>
+        <button id="btn-close-pick" class="pill-btn" style="padding:3px 7px">✕</button>
+      </div>
+      <h3 id="pick-title" style="margin:4px 0 8px;font-size:15px">—</h3>
+      <div id="pick-grid" class="kpi-grid"></div>
+      <p id="pick-note" class="mono-val" style="margin:8px 0 0;font-size:10.5px"></p>
+    </div>
     <div id="v3d-loading" class="v3d-loading">
       <div class="spinner"></div>
       <div id="v3d-loading-msg">Téléchargement du nuage de points depuis Cloudflare R2…</div>
     </div>
   </div>
 
-  <script type="module" src="/app.js?v=9"></script>
+  <script type="module" src="/app.js?v=10"></script>
 </body>
 </html>

@@ -1,5 +1,6 @@
-import { fetchCogSquarePoints, squareGeoJSON } from "/cog3d.js?v=9";
-import { PointCloudViewer } from "/viewer3d.js?v=9";
+import { DigitalTwinController } from "/twin3d.js?v=10";
+import { fetchCogSquarePoints, squareGeoJSON } from "/cog3d.js?v=10";
+import { PointCloudViewer } from "/viewer3d.js?v=10";
 
 const R2_BASE = "https://lidar3d-data.thierrystpierre.com";
 
@@ -54,7 +55,8 @@ const state = {
   pickSquareMode: false,
   squareSizeM: 900,
   userLonLat: null,
-  gpsWatchId: null
+  gpsWatchId: null,
+  twin: null
 };
 
 const $ = (id) => document.getElementById(id);
@@ -380,6 +382,9 @@ async function open3DModal(zoneId) {
   const loader = $("v3d-loading");
   loader.classList.remove("hidden");
   try {
+    if (state.twin) state.twin.dispose();
+    $("v3d-twin-row")?.classList.add("hidden");
+    $("v3d-pick-card")?.classList.add("hidden");
     await state.viewer3d.loadScene(meta, (m) => { $("v3d-loading-msg").textContent = m; });
     $("v3d-style-row")?.classList.add("hidden");
     state.viewer3d.setPointSize(parseFloat($("v3d-ptsize").value));
@@ -415,6 +420,9 @@ async function openCogSquare3D(zoneId, lon, lat, sizeM = 1200) {
     const statStr = `${meta.n_points_web.toLocaleString("fr-CA")} pts 3D (COG 1 m R2) · ${meta.n_building_points.toLocaleString("fr-CA")} pts bâtis · ${lat.toFixed(4)}°N, ${Math.abs(lon).toFixed(4)}°O`;
     $("v3d-stats").textContent = statStr;
     if ($("v3d-stats-mobile")) $("v3d-stats-mobile").textContent = statStr;
+    if (state.twin) state.twin.dispose();
+    $("v3d-twin-row")?.classList.add("hidden");
+    $("v3d-pick-card")?.classList.add("hidden");
     await state.viewer3d.loadCogSquare(res);
     $("v3d-style-row")?.classList.remove("hidden");
     $("btn-style-mesh")?.classList.add("active");
@@ -424,6 +432,76 @@ async function openCogSquare3D(zoneId, lon, lat, sizeM = 1200) {
     if (state.userLonLat) state.viewer3d.setUserLocation(state.userLonLat[0], state.userLonLat[1], false);
   } catch (e) {
     $("v3d-loading-msg").textContent = `Impossible d'ouvrir ce carré : ${e.message}`;
+    return;
+  }
+  loader.classList.add("hidden");
+}
+
+
+async function openUqtrDigitalTwin() {
+  const modal = $("modal-3d");
+  modal.classList.remove("hidden");
+  const isMob = window.innerWidth <= 900;
+  $("v3d-title").textContent = isMob ? "Jumeau 3D · UQTR & Boisé" : "Jumeau Numérique 3D — Campus & Boisé de l'UQTR (Bâtiments + Arbres cliquables)";
+  $("v3d-style-row")?.classList.add("hidden");
+  $("v3d-twin-row")?.classList.remove("hidden");
+  $("v3d-pick-card")?.classList.add("hidden");
+  if (isMob && $("v3d-controls")) $("v3d-controls").classList.add("mobile-collapsed");
+
+  if (!state.viewer3d) state.viewer3d = new PointCloudViewer($("canvas-3d-host"));
+  if (state.twin) state.twin.dispose();
+
+  state.twin = new DigitalTwinController(
+    state.viewer3d,
+    (sel) => {
+      const card = $("v3d-pick-card");
+      card.classList.remove("hidden");
+      if (sel.type === "tree") {
+        const t = sel.data;
+        const wui = t.distBldg < 15.0;
+        $("pick-kicker").textContent = wui ? "⚠ ARBRE INTERFACE FEU WUI (< 15 m)" : "🌲 ARBRE INDIVIDUEL · BOISÉ UQTR";
+        $("pick-kicker").style.color = wui ? "#fb7185" : "#7ef7b4";
+        $("pick-title").textContent = `Arbre #${t.id} — Hauteur ${t.h.toFixed(1)} m`;
+        $("pick-grid").innerHTML = `
+          <div class="kpi"><span class="k-lbl">Hauteur cime</span><strong>${t.h.toFixed(1)} m</strong></div>
+          <div class="kpi"><span class="k-lbl">Diam. couronne</span><strong>${(t.r * 2).toFixed(1)} m</strong></div>
+          <div class="kpi"><span class="k-lbl">Carbone estimé</span><strong>${Math.round(t.carbonKg)} kg C</strong></div>
+          <div class="kpi"><span class="k-lbl">Dist. bâtiment</span><strong>${t.distBldg.toFixed(1)} m</strong></div>`;
+        $("pick-note").textContent = `Sol DTM : ${(state.twin.manifest.z_base_m + t.z0).toFixed(1)} m · Allométrie Jucker et al. (2017) · Cliquez un autre arbre ou pavillon !`;
+      } else {
+        const b = sel.data;
+        $("pick-kicker").textContent = "🏛 BÂTIMENT 3D EXTRUDÉ (RefBati)";
+        $("pick-kicker").style.color = "#38bdf8";
+        $("pick-title").textContent = `Bâtiment #${b.id} — Toit à ${b.h.toFixed(1)} m`;
+        $("pick-grid").innerHTML = `
+          <div class="kpi"><span class="k-lbl">Hauteur toit</span><strong>${b.h.toFixed(1)} m</strong></div>
+          <div class="kpi"><span class="k-lbl">Emprise au sol</span><strong>${Math.round(b.area).toLocaleString("fr-CA")} m²</strong></div>
+          <div class="kpi"><span class="k-lbl">Altitude sol</span><strong>${(state.twin.manifest.z_base_m + b.z0).toFixed(1)} m</strong></div>
+          <div class="kpi"><span class="k-lbl">Volume approx.</span><strong>${Math.round(b.area * b.h).toLocaleString("fr-CA")} m³</strong></div>`;
+        $("pick-note").textContent = "Géométrie officielle RefBati + hauteur LiDAR 1 m (MRNF).";
+      }
+    },
+    ({ total, nTiles, loading }) => {
+      const el = $("v3d-lod-pill");
+      if (!el) return;
+      el.textContent = nTiles > 0
+        ? `LOD1 actif : ${(total/1e6).toFixed(2)} M pts (${nTiles} tuiles HD${loading ? " …" : ""})`
+        : `LOD0 : ${(total/1e6).toFixed(2)} M pts · Zoomez pour LOD1 (10 M)`;
+    }
+  );
+
+  const loader = $("v3d-loading");
+  loader.classList.remove("hidden");
+  try {
+    const m = await state.twin.load("/r2/uqtr/twin3d/twin_manifest.json", (msg) => { $("v3d-loading-msg").textContent = msg; });
+    const statStr = `${m.n_buildings} bâtis 3D · ${m.n_trees.toLocaleString("fr-CA")} arbres cliquables (${m.total_carbon_tonnes.toLocaleString("fr-CA")} t C) · ${m.n_wui_trees_15m.toLocaleString("fr-CA")} WUI <15 m · Cliquez un arbre !`;
+    $("v3d-stats").textContent = statStr;
+    if ($("v3d-stats-mobile")) $("v3d-stats-mobile").textContent = statStr;
+    $("v3d-download-copc").href = `${R2_BASE}/uqtr/scene3d/uqtr_wui.copc.laz`;
+    if ($("v3d-download-copc-m")) $("v3d-download-copc-m").href = `${R2_BASE}/uqtr/scene3d/uqtr_wui.copc.laz`;
+    if (state.userLonLat) state.viewer3d.setUserLocation(state.userLonLat[0], state.userLonLat[1], false);
+  } catch (e) {
+    $("v3d-loading-msg").textContent = `Erreur Jumeau 3D : ${e.message}`;
     return;
   }
   loader.classList.add("hidden");
@@ -506,7 +584,11 @@ async function boot() {
     }
   });
 
-  $("btn-close-3d").addEventListener("click", () => $("modal-3d").classList.add("hidden"));
+  $("btn-close-3d").addEventListener("click", () => { if (state.twin) state.twin.dispose(); $("modal-3d").classList.add("hidden"); });
+  $("btn-open-twin")?.addEventListener("click", () => openUqtrDigitalTwin());
+  $("btn-close-pick")?.addEventListener("click", () => $("v3d-pick-card").classList.add("hidden"));
+  $("chk-twin-bldg")?.addEventListener("change", (e) => state.twin?.setBuildingsVisible(e.target.checked));
+  $("chk-twin-wui")?.addEventListener("change", (e) => state.twin?.setWuiRingsVisible(e.target.checked));
   $("v3d-scene-select").addEventListener("change", (e) => open3DModal(e.target.value));
 
   document.querySelectorAll(".pal-btn").forEach((b) => {
@@ -543,6 +625,7 @@ async function boot() {
   $("v3d-zexag").addEventListener("input", (e) => {
     $("v3d-zexag-val").textContent = `${parseFloat(e.target.value).toFixed(1)}×`;
     if (state.viewer3d) state.viewer3d.setZExag(parseFloat(e.target.value));
+    if (state.twin) state.twin.applyZExag(parseFloat(e.target.value));
   });
   document.querySelectorAll(".cam-btn").forEach((b) => {
     b.addEventListener("click", () => { if (state.viewer3d) state.viewer3d.setCamera(b.dataset.cam); });

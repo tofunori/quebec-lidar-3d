@@ -617,6 +617,25 @@ export class PointCloudViewer {
     await this.attachOrthoTexture(meta);
   }
 
+
+  attachPointCloudDirect(geom, meta) {
+    this.material = new THREE.ShaderMaterial({
+      vertexShader: PT_VERT,
+      fragmentShader: PT_FRAG,
+      uniforms: {
+        uPointSize: { value: 2.3 },
+        uZExag: { value: 1.3 },
+        uMode: { value: this.modeMap[this.currentMode] ?? 0 },
+        uZMax: { value: meta.z_max_rel_m || 60.0 },
+        uHagMax: { value: meta.hag_p99_m || 24.0 },
+        uHalfWin: { value: (meta.window_m || 1600) * 0.5 },
+        uOrthoTex: { value: this.orthoTex || this.dummyTex }
+      }
+    });
+    this.points = new THREE.Points(geom, this.material);
+    this.scene.add(this.points);
+  }
+
   setRenderStyle(style) {
     this.renderStyle = style;
     const hasMesh = !!this.surfaceMesh;

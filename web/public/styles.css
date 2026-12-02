@@ -302,3 +302,15 @@ input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer;
 }
 
 .cam-btn.active { background: rgba(66,232,138,0.22); border-color: rgba(66,232,138,0.65); color: #fff; font-weight: 600; }
+
+.v3d-twin-row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px; padding: 8px; border-radius: 9px;
+  background: rgba(66,232,138,0.08); border: 1px solid rgba(66,232,138,0.28);
+}
+.v3d-pick-card {
+  right: 16px; bottom: calc(16px + var(--safe-b)); width: 310px; padding: 14px; z-index: 40;
+}
+@media (max-width: 900px) {
+  .v3d-pick-card { left: 10px; right: 10px; width: auto; bottom: calc(64px + var(--safe-b)); }
+}
