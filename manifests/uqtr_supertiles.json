@@ -1,0 +1,80 @@
+[
+  {
+    "st_id": "124_1711",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/uqtr/21_3735133F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/uqtr/21_3735134F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/uqtr/21_3735135F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/uqtr/21_3745133F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/uqtr/21_3745134F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/uqtr/21_3745135F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/uqtr/ref/uqtr_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/uqtr",
+    "epsg": 2950
+  },
+  {
+    "st_id": "124_1712",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/uqtr/21_3735136F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/uqtr/21_3735137F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/uqtr/21_3745136F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/uqtr/21_3745137F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/uqtr/ref/uqtr_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/uqtr",
+    "epsg": 2950
+  },
+  {
+    "st_id": "125_1711",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/uqtr/21_3755133F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/uqtr/21_3755134F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/uqtr/21_3755135F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/uqtr/21_3765133F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/uqtr/21_3765134F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/uqtr/21_3765135F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/uqtr/21_3775133F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/uqtr/21_3775134F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/uqtr/21_3775135F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/uqtr/ref/uqtr_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/uqtr",
+    "epsg": 2950
+  },
+  {
+    "st_id": "125_1712",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/uqtr/21_3755136F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/uqtr/21_3755137F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/uqtr/21_3765136F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/uqtr/21_3765137F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/uqtr/21_3775136F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/uqtr/21_3775137F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/uqtr/ref/uqtr_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/uqtr",
+    "epsg": 2950
+  },
+  {
+    "st_id": "126_1711",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/uqtr/21_3785133F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/uqtr/21_3785134F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/uqtr/21_3785135F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/uqtr/ref/uqtr_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/uqtr",
+    "epsg": 2950
+  },
+  {
+    "st_id": "126_1712",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/uqtr/21_3785136F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/uqtr/21_3785137F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/uqtr/ref/uqtr_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/uqtr",
+    "epsg": 2950
+  }
+]

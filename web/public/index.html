@@ -2,14 +2,14 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Québec LiDAR 3D — Topographie & Structure Forestière</title>
   <meta name="description" content="Cartes 3D haute résolution (1 m, 10 m, 30 m) de topographie, structure forestière et combustibles feu du Québec méridional issues du LiDAR ouvert du MRNF — protocole NASA WERK / ORNL DAAC 2523." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link href="https://unpkg.com/maplibre-gl@5.2.0/dist/maplibre-gl.css" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=7" />
   <script src="https://unpkg.com/maplibre-gl@5.2.0/dist/maplibre-gl.js"></script>
   <script type="importmap">
     {
@@ -26,13 +26,13 @@
   <!-- Brand Header -->
   <header class="hud brand-hud">
     <div class="brand-badge">QC·3D</div>
-    <div>
+    <div class="brand-text">
       <h1>Québec LiDAR 3D</h1>
       <p class="subtitle">Topographie &amp; structure forestière · Protocole NASA WERK (ORNL 2523)</p>
     </div>
   </header>
 
-  <!-- Status Pill -->
+  <!-- Status Pill (desktop) -->
   <div id="status-pill" class="hud status-pill">
     <span class="led"></span>
     <span id="status-text">Chargement du catalogue R2…</span>
@@ -40,16 +40,41 @@
 
   <!-- Top-Right Mode Switcher -->
   <div class="hud top-actions">
-    <button id="btn-terrain-3d" class="pill-btn active" title="Activer/désactiver le relief 3D incliné">Relief 3D</button>
-    <button id="btn-basemap" class="pill-btn" title="Basculer fond satellite / sombre">Satellite</button>
+    <button id="btn-mobile-layers" class="pill-btn mobile-only" title="Couches et zones">☰ Couches</button>
+    <button id="btn-terrain-3d" class="pill-btn active desktop-only" title="Activer/désactiver le relief 3D incliné">Relief 3D</button>
+    <button id="btn-basemap" class="pill-btn desktop-only" title="Basculer fond satellite / sombre">Satellite</button>
+    <button id="btn-pick-square" class="pill-btn" title="Cliquer n'importe quel carré 1,2 km sur la carte pour l'ouvrir en 3D">⊞ <span class="lbl-full">Carré → 3D</span><span class="lbl-short">Carré</span></button>
     <button id="btn-open-3d" class="pill-btn accent" title="Ouvrir la visionneuse WebGL du nuage de points 3D (style NASA)">
-      ✦ Nuage 3D (WUI)
+      ✦ <span class="lbl-full">Nuage 3D (WUI)</span><span class="lbl-short">3D</span>
     </button>
-    <a class="pill-btn ghost" href="https://github.com/tofunori/quebec-lidar-3d" target="_blank" rel="noopener">GitHub</a>
+    <a class="pill-btn ghost desktop-only" href="https://github.com/tofunori/quebec-lidar-3d" target="_blank" rel="noopener">GitHub</a>
   </div>
 
-  <!-- Left Control Panel -->
-  <aside class="hud panel-left" id="panel-left">
+  <!-- Mobile Compact Bottom Legend Strip (visible when drawer closed on mobile) -->
+  <div id="mobile-bar" class="hud mobile-bar mobile-only">
+    <div class="mbar-top">
+      <span id="mbar-title">Canopée 1 m</span>
+      <span id="mbar-zone" class="mono-val">—</span>
+    </div>
+    <div id="mbar-grad" class="legend-bar"></div>
+    <div class="legend-ticks">
+      <span id="mbar-min">0</span>
+      <span id="mbar-mid">14</span>
+      <span id="mbar-max">28</span>
+    </div>
+  </div>
+
+  <!-- Left Control Panel (desktop sidebar / mobile slide-up sheet) -->
+  <aside class="hud panel-left mobile-collapsed" id="panel-left">
+    <div class="sheet-header mobile-only">
+      <span class="sec-label" style="margin:0">Zones &amp; Couches</span>
+      <div class="sheet-header-btns">
+        <button id="btn-terrain-3d-m" class="pill-btn active">3D</button>
+        <button id="btn-basemap-m" class="pill-btn">Sat</button>
+        <button id="btn-close-layers" class="pill-btn">✕</button>
+      </div>
+    </div>
+
     <section class="panel-sec">
       <div class="sec-label">Zone pilote</div>
       <div id="zone-tabs" class="zone-tabs"></div>
@@ -88,19 +113,23 @@
         <a id="link-stac" href="#" target="_blank" rel="noopener">Catalogue STAC 1.0</a>
         <a id="link-qa" href="#" target="_blank" rel="noopener">Rapport QA</a>
         <a id="link-copc" href="#" target="_blank" rel="noopener">Scène COPC</a>
+        <a class="mobile-only" href="https://github.com/tofunori/quebec-lidar-3d" target="_blank" rel="noopener">GitHub</a>
       </div>
       <p class="credit-note">Sources : MRNF Données lidar du Québec &amp; Référentiel bâti (CC-BY 4.0) · Calculé sur Narval (DRAC) · Servi via Cloudflare R2.</p>
     </section>
   </aside>
 
-  <!-- Right Live Inspection Panel -->
-  <aside class="hud panel-right" id="panel-right">
+  <!-- Right Live Inspection Panel (dismissible card on mobile tap) -->
+  <aside class="hud panel-right mobile-hidden" id="panel-right">
     <div class="row-between">
-      <span class="sec-label">Inspecteur vertical 3D</span>
-      <label class="toggle-mini">
-        <input id="chk-hover" type="checkbox" checked />
-        <span>Survol</span>
-      </label>
+      <span class="sec-label" style="margin:0">Inspecteur vertical 3D</span>
+      <div style="display:flex;align-items:center;gap:8px">
+        <label class="toggle-mini desktop-only">
+          <input id="chk-hover" type="checkbox" checked />
+          <span>Survol</span>
+        </label>
+        <button id="btn-close-inspect" class="pill-btn mobile-only" style="padding:4px 8px">✕</button>
+      </div>
     </div>
     <p id="inspect-hint" class="inspect-hint">Cliquez ou survolez la zone pilote pour afficher le profil vertical des retours LiDAR (P10–P99) et les strates de combustibles.</p>
 
@@ -154,50 +183,78 @@
     <div id="canvas-3d-host"></div>
 
     <div class="hud v3d-topbar">
-      <div>
-        <div class="v3d-kicker">NUAGE DE POINTS LIDAR AÉROPORTÉ · INTERFACE FORÊT-URBAIN (WUI)</div>
-        <h2 id="v3d-title">Chargement de la scène 3D…</h2>
-        <p id="v3d-stats" class="mono-val"></p>
+      <div class="v3d-title-wrap">
+        <div class="v3d-kicker desktop-only">NUAGE DE POINTS LIDAR AÉROPORTÉ · INTERFACE FORÊT-URBAIN (WUI)</div>
+        <h2 id="v3d-title">Scène 3D…</h2>
+        <p id="v3d-stats" class="mono-val desktop-only"></p>
       </div>
       <div class="v3d-top-actions">
         <select id="v3d-scene-select" class="pill-select"></select>
-        <a id="v3d-download-copc" class="pill-btn ghost" href="#" target="_blank" rel="noopener">↓ COPC.LAZ</a>
-        <button id="btn-close-3d" class="pill-btn accent">✕ Retour carte</button>
+        <button id="btn-v3d-gps" class="pill-btn" title="Me géolocaliser dans le nuage de points 3D">◎ <span class="desktop-only">Ma position</span></button>
+        <a id="v3d-download-copc" class="pill-btn ghost desktop-only" href="#" target="_blank" rel="noopener">↓ COPC</a>
+        <button id="btn-close-3d" class="pill-btn accent">✕ <span class="desktop-only">Carte</span></button>
       </div>
     </div>
 
-    <div class="hud v3d-controls">
-      <div class="sec-label">Palette 3D</div>
+    <!-- Mobile Compact 3D Bottom Pill Bar (leaves >90% of 3D canvas open!) -->
+    <div id="v3d-mobile-dock" class="hud v3d-mobile-dock mobile-only">
+      <button id="btn-v3d-drawer" class="pill-btn">⚙ Réglages</button>
+      <button data-cam="hero" class="cam-btn">Oblique</button>
+      <button data-cam="low" class="cam-btn">Sol</button>
+      <button data-cam="top" class="cam-btn">Haut</button>
+    </div>
+
+    <div id="v3d-controls" class="hud v3d-controls mobile-collapsed">
+      <div class="row-between">
+        <span class="sec-label" style="margin:0">Palette &amp; réglages 3D</span>
+        <button id="btn-v3d-drawer-close" class="pill-btn mobile-only" style="padding:4px 8px">✕</button>
+      </div>
+      <p id="v3d-stats-mobile" class="mono-val mobile-only" style="margin:0"></p>
       <div class="palette-btns" id="v3d-palettes">
         <button data-mode="nasa" class="pal-btn active">NASA WERK (Hauteur + Bâtis blancs)</button>
+        <button data-mode="ortho" class="pal-btn">Orthophoto réelle 3D (Couleurs vraies)</button>
+        <button data-mode="hybrid" class="pal-btn">Hybride Orthophoto + Canopée</button>
         <button data-mode="fuel" class="pal-btn">Combustibles feu (2–4 m / 4–8 m)</button>
         <button data-mode="elev" class="pal-btn">Topographie (Altitude Z)</button>
         <button data-mode="intensity" class="pal-btn">Intensité LiDAR</button>
       </div>
+      <div id="v3d-style-row" class="v3d-cameras hidden">
+        <button id="btn-style-mesh" class="cam-btn active" style="grid-column:span 2">Surface 3D ombrée</button>
+        <button id="btn-style-pts" class="cam-btn">Points</button>
+      </div>
 
       <div class="v3d-sliders">
         <label>
-          <span>Taille points <b id="v3d-ptsize-val">2.0</b></span>
-          <input id="v3d-ptsize" type="range" min="1.0" max="5.0" step="0.2" value="2.0" />
+          <span>Relief EDL <b id="v3d-edl-val">0.9</b></span>
+          <input id="v3d-edl" type="range" min="0.0" max="2.5" step="0.1" value="0.9" />
         </label>
         <label>
           <span>Exagération Z <b id="v3d-zexag-val">1.3×</b></span>
           <input id="v3d-zexag" type="range" min="1.0" max="2.5" step="0.1" value="1.3" />
         </label>
+        <label>
+          <span>Taille points <b id="v3d-ptsize-val">2.2</b></span>
+          <input id="v3d-ptsize" type="range" min="1.0" max="5.0" step="0.2" value="2.2" />
+        </label>
+        <label>
+          <span>Soleil 3D <b id="v3d-sun-val">315°</b></span>
+          <input id="v3d-sun" type="range" min="0" max="360" step="5" value="315" />
+        </label>
       </div>
 
-      <div class="v3d-cameras">
-        <button data-cam="hero" class="cam-btn">Vue NASA (oblique)</button>
-        <button data-cam="low" class="cam-btn">Rase-mottes WUI</button>
-        <button data-cam="top" class="cam-btn">Vue zénithale</button>
+      <div class="v3d-cameras desktop-only">
+        <button data-cam="hero" class="cam-btn">Vue NASA</button>
+        <button data-cam="low" class="cam-btn">Rase-mottes</button>
+        <button data-cam="top" class="cam-btn">Zénithale</button>
       </div>
 
       <div class="v3d-legend" id="v3d-legend">
-        <span class="dot" style="background:#ffffff"></span> Bâtiments (RefBati)
-        <span class="dot" style="background:#5b2c98"></span> Bas (0–4 m)
-        <span class="dot" style="background:#2678d4"></span> Moyen (6–14 m)
-        <span class="dot" style="background:#3ef27a"></span> Cimes (&gt;18 m)
+        <span class="dot" style="background:#ffffff"></span> Bâtis
+        <span class="dot" style="background:#5b2c98"></span> 0–4 m
+        <span class="dot" style="background:#2678d4"></span> 6–14 m
+        <span class="dot" style="background:#3ef27a"></span> &gt;18 m
       </div>
+      <a id="v3d-download-copc-m" class="pill-btn ghost mobile-only" style="text-align:center" href="#" target="_blank" rel="noopener">↓ Télécharger COPC.LAZ</a>
     </div>
 
     <div id="v3d-loading" class="v3d-loading">
@@ -206,6 +263,6 @@
     </div>
   </div>
 
-  <script type="module" src="/app.js"></script>
+  <script type="module" src="/app.js?v=7"></script>
 </body>
 </html>

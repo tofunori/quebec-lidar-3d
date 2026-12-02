@@ -1,4 +1,5 @@
-import { PointCloudViewer } from "/viewer3d.js";
+import { fetchCogSquarePoints, squareGeoJSON } from "/cog3d.js?v=7";
+import { PointCloudViewer } from "/viewer3d.js?v=7";
 
 const R2_BASE = "https://lidar3d-data.thierrystpierre.com";
 
@@ -49,7 +50,11 @@ const state = {
   inspectCubes: {},
   markers: [],
   viewer3d: null,
-  hoverInspect: true
+  hoverInspect: true,
+  pickSquareMode: false,
+  squareSizeM: 1200,
+  userLonLat: null,
+  gpsWatchId: null
 };
 
 const $ = (id) => document.getElementById(id);
@@ -104,6 +109,13 @@ const map = new maplibregl.Map({
 });
 
 map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-right");
+const geolocate = new maplibregl.GeolocateControl({
+  positionOptions: { enableHighAccuracy: true, timeout: 12000 },
+  trackUserLocation: true,
+  showUserHeading: true,
+  showAccuracyCircle: true
+});
+map.addControl(geolocate, "bottom-right");
 map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-right");
 
 function buildLayerButtons() {
@@ -121,7 +133,7 @@ function buildLayerButtons() {
       btn.className = "layer-btn" + (item.id === state.layerId ? " active" : "");
       btn.dataset.layer = item.id;
       btn.innerHTML = `${item.label}<small>${item.sub}</small>`;
-      btn.addEventListener("click", () => selectLayer(item.id));
+      btn.addEventListener("click", () => { selectLayer(item.id); if (window.innerWidth <= 900) { $("panel-left").classList.add("mobile-collapsed"); $("mobile-bar")?.classList.remove("hidden"); } });
       grid.appendChild(btn);
     }
     host.appendChild(grid);
@@ -142,10 +154,18 @@ function updateLegend() {
   $("legend-title").textContent = `${lmeta.label} (${lmeta.sub})`;
   $("legend-unit").textContent = lmeta.unit;
   $("legend-bar").style.background = lmeta.grad;
-  const lo = lspec.min, hi = lspec.max;
+  const lo = lspec.min, hi = lspec.max, mid = Math.round((lo + hi) * 5) / 10;
   $("legend-min").textContent = lo;
-  $("legend-mid").textContent = Math.round((lo + hi) * 5) / 10;
+  $("legend-mid").textContent = mid;
   $("legend-max").textContent = hi;
+  if ($("mbar-title")) {
+    $("mbar-title").textContent = `${lmeta.label} (${lmeta.unit})`;
+    $("mbar-zone").textContent = z.short_label;
+    $("mbar-grad").style.background = lmeta.grad;
+    $("mbar-min").textContent = lo;
+    $("mbar-mid").textContent = mid;
+    $("mbar-max").textContent = hi;
+  }
 }
 
 function applyOverlay() {
@@ -159,6 +179,7 @@ function applyOverlay() {
     url: lspec.url,
     coordinates: z.coordinates_wgs84
   });
+  const beforeId = map.getLayer("pick-square-fill") ? "pick-square-fill" : undefined;
   map.addLayer({
     id: "qc3d-overlay-layer",
     type: "raster",
@@ -167,7 +188,7 @@ function applyOverlay() {
       "raster-opacity": state.opacity,
       "raster-fade-duration": 180
     }
-  });
+  }, beforeId);
   updateLegend();
 }
 
@@ -342,11 +363,16 @@ async function open3DModal(zoneId) {
   $("v3d-scene-select").value = zoneId;
   const z = state.catalog.zones[zoneId];
   const meta = z.scene3d;
-  $("v3d-title").textContent = `${z.label} — Interface forêt-urbain (${meta.window_m} × ${meta.window_m} m)`;
-  $("v3d-stats").textContent =
-    `${meta.n_points_web.toLocaleString("fr-CA")} points WebGL (sur ${meta.n_points_raw.toLocaleString("fr-CA")}) · ` +
-    `${meta.n_building_points.toLocaleString("fr-CA")} points bâtiments · P99 canopée ${meta.hag_p99_m} m`;
+  const isMob = window.innerWidth <= 900;
+  $("v3d-title").textContent = isMob
+    ? `${z.short_label} · 3D (${meta.window_m} m)`
+    : `${z.label} — Interface forêt-urbain (${meta.window_m} × ${meta.window_m} m)`;
+  const statStr = `${meta.n_points_web.toLocaleString("fr-CA")} pts WebGL · ${meta.n_building_points.toLocaleString("fr-CA")} pts bâtis · P99 ${meta.hag_p99_m} m`;
+  $("v3d-stats").textContent = statStr;
+  if ($("v3d-stats-mobile")) $("v3d-stats-mobile").textContent = statStr;
   $("v3d-download-copc").href = meta.url_copc;
+  if ($("v3d-download-copc-m")) $("v3d-download-copc-m").href = meta.url_copc;
+  if (isMob && $("v3d-controls")) $("v3d-controls").classList.add("mobile-collapsed");
 
   if (!state.viewer3d) {
     state.viewer3d = new PointCloudViewer($("canvas-3d-host"));
@@ -355,10 +381,49 @@ async function open3DModal(zoneId) {
   loader.classList.remove("hidden");
   try {
     await state.viewer3d.loadScene(meta, (m) => { $("v3d-loading-msg").textContent = m; });
+    $("v3d-style-row")?.classList.add("hidden");
     state.viewer3d.setPointSize(parseFloat($("v3d-ptsize").value));
     state.viewer3d.setZExag(parseFloat($("v3d-zexag").value));
+    if (state.userLonLat) state.viewer3d.setUserLocation(state.userLonLat[0], state.userLonLat[1], false);
   } catch (e) {
     $("v3d-loading-msg").textContent = `Erreur de chargement 3D : ${e.message}`;
+    return;
+  }
+  loader.classList.add("hidden");
+}
+
+
+async function openCogSquare3D(zoneId, lon, lat, sizeM = 1200) {
+  const modal = $("modal-3d");
+  modal.classList.remove("hidden");
+  $("v3d-scene-select").value = zoneId;
+  const z = state.catalog.zones[zoneId];
+  const isMob = window.innerWidth <= 900;
+  $("v3d-title").textContent = isMob
+    ? `${z.short_label} · Carré ${sizeM/1000} km`
+    : `${z.label} — Carré 3D à la volée (${sizeM} × ${sizeM} m depuis COG 1 m)`;
+  $("v3d-download-copc").href = `${R2_BASE}/${zoneId}/cog_1m/QC3D.${zoneId}.NDSM.1m.tif`;
+  if ($("v3d-download-copc-m")) $("v3d-download-copc-m").href = `${R2_BASE}/${zoneId}/cog_1m/QC3D.${zoneId}.NDSM.1m.tif`;
+  if (isMob && $("v3d-controls")) $("v3d-controls").classList.add("mobile-collapsed");
+
+  if (!state.viewer3d) state.viewer3d = new PointCloudViewer($("canvas-3d-host"));
+  const loader = $("v3d-loading");
+  loader.classList.remove("hidden");
+  try {
+    const res = await fetchCogSquarePoints(zoneId, lon, lat, sizeM, (m) => { $("v3d-loading-msg").textContent = m; });
+    const meta = res.meta;
+    const statStr = `${meta.n_points_web.toLocaleString("fr-CA")} pts 3D (COG 1 m R2) · ${meta.n_building_points.toLocaleString("fr-CA")} pts bâtis · ${lat.toFixed(4)}°N, ${Math.abs(lon).toFixed(4)}°O`;
+    $("v3d-stats").textContent = statStr;
+    if ($("v3d-stats-mobile")) $("v3d-stats-mobile").textContent = statStr;
+    await state.viewer3d.loadCogSquare(res);
+    $("v3d-style-row")?.classList.remove("hidden");
+    $("btn-style-mesh")?.classList.add("active");
+    $("btn-style-pts")?.classList.remove("active");
+    state.viewer3d.setPointSize(Math.max(2.4, parseFloat($("v3d-ptsize").value)));
+    state.viewer3d.setZExag(parseFloat($("v3d-zexag").value));
+    if (state.userLonLat) state.viewer3d.setUserLocation(state.userLonLat[0], state.userLonLat[1], false);
+  } catch (e) {
+    $("v3d-loading-msg").textContent = `Impossible d'ouvrir ce carré : ${e.message}`;
     return;
   }
   loader.classList.add("hidden");
@@ -392,6 +457,55 @@ async function boot() {
 
   $("chk-hover").addEventListener("change", (e) => { state.hoverInspect = e.target.checked; });
   $("btn-open-3d").addEventListener("click", () => open3DModal(state.zoneId));
+
+  // Live GPS on MapLibre + sync to 3D beacon
+  geolocate.on("geolocate", (pos) => {
+    const lon = pos.coords.longitude, lat = pos.coords.latitude;
+    state.userLonLat = [lon, lat];
+    updateInspector(lon, lat);
+    if (state.viewer3d && !$("modal-3d").classList.contains("hidden")) {
+      state.viewer3d.setUserLocation(lon, lat, false);
+    }
+  });
+
+  // 3D "◎ Ma position" button: locates user directly inside the 3D forest point cloud!
+  $("btn-v3d-gps")?.addEventListener("click", () => {
+    if (!navigator.geolocation) {
+      alert("Géolocalisation non disponible sur cet appareil.");
+      return;
+    }
+    const btn = $("btn-v3d-gps");
+    btn.classList.add("active");
+    const onPos = (pos) => {
+      const lon = pos.coords.longitude, lat = pos.coords.latitude;
+      state.userLonLat = [lon, lat];
+      if (!state.viewer3d) return;
+      const res = state.viewer3d.setUserLocation(lon, lat, true);
+      if (res.inside) {
+        const msg = `◎ Position GPS active dans la scène (±${Math.round(pos.coords.accuracy)} m)`;
+        $("v3d-stats").textContent = msg;
+        if ($("v3d-stats-mobile")) $("v3d-stats-mobile").textContent = msg;
+      } else {
+        const km = (res.distM / 1000).toFixed(1);
+        const msg = `Position GPS à ${km} km hors de ce bloc — utilisez « ⊞ Carré → 3D » sur votre position !`;
+        $("v3d-stats").textContent = msg;
+        if ($("v3d-stats-mobile")) $("v3d-stats-mobile").textContent = msg;
+      }
+    };
+    navigator.geolocation.getCurrentPosition(onPos, (err) => {
+      btn.classList.remove("active");
+      alert("Impossible d'obtenir la position GPS : " + err.message);
+    }, { enableHighAccuracy: true, timeout: 12000 });
+    if (state.gpsWatchId === null) {
+      state.gpsWatchId = navigator.geolocation.watchPosition((pos) => {
+        state.userLonLat = [pos.coords.longitude, pos.coords.latitude];
+        if (state.viewer3d && !$("modal-3d").classList.contains("hidden")) {
+          state.viewer3d.setUserLocation(pos.coords.longitude, pos.coords.latitude, false);
+        }
+      }, () => {}, { enableHighAccuracy: true });
+    }
+  });
+
   $("btn-close-3d").addEventListener("click", () => $("modal-3d").classList.add("hidden"));
   $("v3d-scene-select").addEventListener("change", (e) => open3DModal(e.target.value));
 
@@ -402,6 +516,26 @@ async function boot() {
       if (state.viewer3d) state.viewer3d.setMode(b.dataset.mode);
     });
   });
+
+  $("v3d-edl")?.addEventListener("input", (e) => {
+    $("v3d-edl-val").textContent = parseFloat(e.target.value).toFixed(1);
+    if (state.viewer3d) state.viewer3d.setEdlStrength(parseFloat(e.target.value));
+  });
+  $("v3d-sun")?.addEventListener("input", (e) => {
+    $("v3d-sun-val").textContent = `${e.target.value}°`;
+    if (state.viewer3d) state.viewer3d.setSunAzimuth(parseFloat(e.target.value));
+  });
+  $("btn-style-mesh")?.addEventListener("click", () => {
+    $("btn-style-mesh").classList.add("active");
+    $("btn-style-pts").classList.remove("active");
+    if (state.viewer3d) state.viewer3d.setRenderStyle("mesh");
+  });
+  $("btn-style-pts")?.addEventListener("click", () => {
+    $("btn-style-pts").classList.add("active");
+    $("btn-style-mesh").classList.remove("active");
+    if (state.viewer3d) state.viewer3d.setRenderStyle("points");
+  });
+
   $("v3d-ptsize").addEventListener("input", (e) => {
     $("v3d-ptsize-val").textContent = parseFloat(e.target.value).toFixed(1);
     if (state.viewer3d) state.viewer3d.setPointSize(parseFloat(e.target.value));
@@ -414,8 +548,67 @@ async function boot() {
     b.addEventListener("click", () => { if (state.viewer3d) state.viewer3d.setCamera(b.dataset.cam); });
   });
 
-  map.on("click", (e) => updateInspector(e.lngLat.lng, e.lngLat.lat));
-  map.on("mousemove", (e) => { if (state.hoverInspect) updateInspector(e.lngLat.lng, e.lngLat.lat); });
+  // Mobile drawer toggles
+  const toggleLayers = (open) => {
+    const p = $("panel-left");
+    const isOpen = open !== undefined ? open : p.classList.contains("mobile-collapsed");
+    p.classList.toggle("mobile-collapsed", !isOpen);
+    $("mobile-bar")?.classList.toggle("hidden", isOpen);
+  };
+  $("btn-mobile-layers")?.addEventListener("click", () => toggleLayers());
+  $("btn-close-layers")?.addEventListener("click", () => toggleLayers(false));
+  $("mobile-bar")?.addEventListener("click", () => toggleLayers(true));
+  $("btn-close-inspect")?.addEventListener("click", () => $("panel-right").classList.add("mobile-hidden"));
+
+  $("btn-terrain-3d-m")?.addEventListener("click", () => {
+    $("btn-terrain-3d").click();
+    $("btn-terrain-3d-m").classList.toggle("active", state.terrain3d);
+  });
+  $("btn-basemap-m")?.addEventListener("click", () => {
+    $("btn-basemap").click();
+    $("btn-basemap-m").textContent = state.basemap === "satellite" ? "Sat" : "Sombre";
+  });
+
+  $("btn-v3d-drawer")?.addEventListener("click", () => $("v3d-controls").classList.toggle("mobile-collapsed"));
+  $("btn-v3d-drawer-close")?.addEventListener("click", () => $("v3d-controls").classList.add("mobile-collapsed"));
+
+  // Live square preview source for "⊞ Carré -> 3D"
+  map.addSource("pick-square", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+  map.addLayer({ id: "pick-square-fill", type: "fill", source: "pick-square", paint: { "fill-color": "#ff4d6d", "fill-opacity": 0.22 } });
+  map.addLayer({ id: "pick-square-halo", type: "line", source: "pick-square", paint: { "line-color": "#ffffff", "line-width": 6, "line-opacity": 0.85 } });
+  map.addLayer({ id: "pick-square-line", type: "line", source: "pick-square", paint: { "line-color": "#ff3b6b", "line-width": 3 } });
+
+  const setPickMode = (on) => {
+    state.pickSquareMode = on;
+    $("btn-pick-square")?.classList.toggle("active", on);
+    map.getCanvas().style.cursor = on ? "crosshair" : "";
+    if (!on) map.getSource("pick-square")?.setData({ type: "FeatureCollection", features: [] });
+    setStatus(on ? "Cliquez n'importe où dans la zone pour ouvrir ce carré (1,2 × 1,2 km) en 3D !" : `${state.catalog.zones[state.zoneId].label} prêt`);
+  };
+  $("btn-pick-square")?.addEventListener("click", () => setPickMode(!state.pickSquareMode));
+
+  map.on("click", (e) => {
+    if (state.pickSquareMode) {
+      setPickMode(false);
+      openCogSquare3D(state.zoneId, e.lngLat.lng, e.lngLat.lat, state.squareSizeM);
+      return;
+    }
+    const hit = sampleInspect(state.zoneId, e.lngLat.lng, e.lngLat.lat);
+    if (hit) {
+      updateInspector(e.lngLat.lng, e.lngLat.lat);
+      if (window.innerWidth <= 900) {
+        toggleLayers(false);
+        $("panel-right").classList.remove("mobile-hidden");
+      }
+    }
+  });
+  map.on("mousemove", (e) => {
+    if (state.pickSquareMode) {
+      map.getSource("pick-square")?.setData(squareGeoJSON(e.lngLat.lng, e.lngLat.lat, state.squareSizeM));
+      return;
+    }
+    if (window.innerWidth > 900 && state.hoverInspect) updateInspector(e.lngLat.lng, e.lngLat.lat);
+  });
 
   // Fetch live R2 pilot catalog
   const res = await fetch(`${R2_BASE}/catalog.json?v=${Date.now()}`);
@@ -437,7 +630,7 @@ async function boot() {
 
     const opt = document.createElement("option");
     opt.value = zid;
-    opt.textContent = z.label;
+    opt.textContent = z.short_label;
     zSel.appendChild(opt);
   }
 

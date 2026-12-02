@@ -6,6 +6,18 @@ R2_BASE = "https://lidar3d-data.thierrystpierre.com"
 R2_BUCKET = "r2:quebec-lidar-3d"
 
 ZONE_META = {
+    "trois_rivieres": {
+        "label": "Ville de Trois-Rivières complète (UQTR, Boisé, Cap, Pointe-du-Lac)",
+        "short_label": "Trois-Rivières",
+        "density_label": "10 pts/m² · 2021–2024",
+        "biome": "Urbain, forêt urbaine & vallée du Saint-Laurent"
+    },
+    "uqtr": {
+        "label": "Campus & Boisé de l'UQTR — Trois-Rivières",
+        "short_label": "UQTR & Boisé",
+        "density_label": "10 pts/m² · Nov. 2021",
+        "biome": "Forêt urbaine & terrasse du Saint-Laurent"
+    },
     "mauricie": {
         "label": "Parc national de la Mauricie & Saint-Mathieu-du-Parc",
         "short_label": "Mauricie (WUI)",
@@ -78,4 +90,4 @@ def main(zones):
     print("R2 PUBLISH COMPLETE!", flush=True)
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or ["mauricie", "chibougamau"])
+    main(sys.argv[1:] or ["trois_rivieres", "uqtr", "mauricie", "chibougamau"])

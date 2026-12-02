@@ -311,7 +311,7 @@ def process_zone(zone):
                 "cc4_2_4m_mean_pct": round(float(np.mean(cc["CC4"][vc])), 1),
                 "cc5_4_8m_mean_pct": round(float(np.mean(cc["CC5"][vc])), 1),
             }
-            print(f"[{zone} {res}m QA] {qa[qa_checks][f{res}m]}", flush=True)
+            print(f"[{zone} {res}m QA] {qa['qa_checks'][f'{res}m']}", flush=True)
 
     # 4. Rasterize pixel-level metadata: YEAR, SEASON (1=Printemps, 2=Été, 3=Automne, 4=Mixte), DENSITY (pts/m2)
     with open(f"manifests/{zone}_tiles.json") as f:

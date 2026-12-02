@@ -44,9 +44,16 @@ def find_best_wui_center(zone, win_m):
     return cx, cy
 
 
-def extract_scene(zone, win_m=450, max_pts=1400000):
+def extract_scene(zone, win_m=450, max_pts=1400000, center_lonlat=None):
     t0 = time.time()
-    cx, cy = find_best_wui_center(zone, win_m)
+    if center_lonlat is not None:
+        with open(f"outputs/{zone}/ref/{zone}_grid.json") as f:
+            epsg_tmp = json.load(f)["epsg"]
+        tr_fwd = Transformer.from_crs("EPSG:4326", f"EPSG:{epsg_tmp}", always_xy=True)
+        cx, cy = tr_fwd.transform(center_lonlat[0], center_lonlat[1])
+        print(f"[{zone}] Using explicit center {center_lonlat} -> ({cx:.0f}, {cy:.0f})", flush=True)
+    else:
+        cx, cy = find_best_wui_center(zone, win_m)
     x0, x1 = cx - win_m / 2.0, cx + win_m / 2.0
     y0, y1 = cy - win_m / 2.0, cy + win_m / 2.0
 
@@ -81,6 +88,7 @@ def extract_scene(zone, win_m=450, max_pts=1400000):
 
         # 1. PDAL merge + crop + HAG against 1m DTM + export both full-res COPC and temp LAS
         pipe = laz_candidates + [
+            {"type": "filters.merge"},
             {"type": "filters.crop", "bounds": bounds_str},
             {"type": "filters.expression", "expression": "Classification != 7 && Classification != 18 && Withheld == 0"},
             {"type": "filters.hag_dem", "raster": f"outputs/{zone}/mosaic_mtm/dtm_1m.tif", "zero_ground": True},
@@ -123,6 +131,9 @@ def extract_scene(zone, win_m=450, max_pts=1400000):
             rng = np.random.default_rng(42)
             idx_b = np.where(tag == 2)[0]
             idx_o = np.where(tag != 2)[0]
+            max_b = min(len(idx_b), int(max_pts * 0.28))
+            if len(idx_b) > max_b:
+                idx_b = rng.choice(idx_b, size=max_b, replace=False)
             keep_o = max(10000, max_pts - len(idx_b))
             if len(idx_o) > keep_o:
                 idx_o = rng.choice(idx_o, size=keep_o, replace=False)
@@ -173,5 +184,8 @@ def extract_scene(zone, win_m=450, max_pts=1400000):
 
 if __name__ == "__main__":
     for arg in sys.argv[1:]:
-        z, w = arg.split(":")
-        extract_scene(z, int(w))
+        parts = arg.split(":")
+        z, w = parts[0], int(parts[1])
+        mp = int(parts[2]) if len(parts) >= 3 and parts[2] else 1400000
+        cl = tuple(map(float, parts[3].split(","))) if len(parts) >= 4 and parts[3] else None
+        extract_scene(z, w, max_pts=mp, center_lonlat=cl)

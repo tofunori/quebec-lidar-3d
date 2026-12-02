@@ -32,7 +32,7 @@ with open(manifest_path) as f:
     groups = json.load(f)
 
 t0 = time.time()
-n_workers = min(int(os.environ.get("SLURM_CPUS_PER_TASK", "32")), len(groups))
+n_workers = min(int(os.environ.get("MAX_WORKERS", os.environ.get("SLURM_CPUS_PER_TASK", "32"))), len(groups))
 print(f"Dispatching {len(groups)} super-tiles across {n_workers} workers...", flush=True)
 
 def run_idx(idx):

@@ -1,0 +1,792 @@
+[
+  {
+    "st_id": "121_1708",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/18_3635126F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/18_3645126F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/18_3655126F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "121_1709",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3635127F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3635128F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3645127F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3645128F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3645129F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3655127F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3655128F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3655129F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/24_3635129F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "121_1710",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3645130F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3645131F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3645132F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3655130F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3655131F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3655132F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/24_3635130F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/24_3635131F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/24_3635132F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "121_1711",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3635133F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3635134F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3635135F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3645133F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3645134F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3645135F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3655133F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3655134F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3655135F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "121_1712",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3635136F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3635137F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3635138F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3645136F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3645137F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3645138F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3655136F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3655137F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3655138F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "121_1713",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3635139F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3635140F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3645139F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3645140F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3645141F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3655139F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3655140F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3655141F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/24_3635141F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "121_1714",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3655142F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3655143F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3655144F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/24_3635142F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/24_3635143F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/24_3635144F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/24_3645142F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/24_3645143F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/24_3645144F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "121_1715",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3655145F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/24_3635145F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/24_3645145F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "122_1709",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3665127F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3665128F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3665129F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3675127F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3675128F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3675129F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3685127F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3685128F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3685129F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "122_1710",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3665130F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3665131F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3665132F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3675130F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3675131F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3675132F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3685130F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3685131F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3685132F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "122_1711",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3665133F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3665134F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3665135F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3675133F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3675134F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3675135F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3685133F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3685134F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3685135F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "122_1712",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3665136F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3665137F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3665138F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3675136F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3675137F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3675138F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3685136F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3685137F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3685138F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "122_1713",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3665139F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3665140F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3665141F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3675139F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3675140F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3675141F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3685139F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3685140F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3685141F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "122_1714",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3665142F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3665143F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3665144F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3675142F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3675143F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3675144F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3685142F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3685143F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3685144F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "122_1715",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3665145F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3675145F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3685145F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "123_1709",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3695127F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3695128F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3695129F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3705127F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3705128F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3705129F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3715127F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3715128F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3715129F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "123_1710",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3695130F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3695131F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3695132F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3705130F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3705131F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3705132F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3715130F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3715131F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3715132F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "123_1711",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3695133F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3695134F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3695135F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3705133F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3705134F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3705135F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3715133F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3715134F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3715135F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "123_1712",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3695136F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3695137F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3695138F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3705136F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3705137F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3705138F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3715136F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3715137F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3715138F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "123_1713",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3695139F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3695140F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3695141F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3705139F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3705140F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3705141F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3715139F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3715140F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3715141F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/23_3695140F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/23_3695141F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/23_3705140F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/23_3705141F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "123_1714",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3695142F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3695143F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3695144F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3705142F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3705143F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3705144F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3715142F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3715143F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3715144F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "123_1715",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3695145F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3705145F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3715145F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "124_1709",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/18_3735127F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3725127F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3725128F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3725129F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3735128F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3735129F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3745128F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3745129F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "124_1710",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3725130F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3725131F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3725132F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3735130F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3735131F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3735132F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3745130F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3745131F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3745132F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "124_1711",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3725133F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3725134F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3725135F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3735133F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3735134F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3735135F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3745133F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3745134F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3745135F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "124_1712",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3725136F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3725137F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3725138F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3735136F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3735137F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3735138F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3745136F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3745137F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3745138F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/23_3735137F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/23_3735138F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/23_3745137F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/23_3745138F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "124_1713",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3725139F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3725140F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3725141F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3735139F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3735140F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3735141F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3745139F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3745140F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3745141F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/23_3735139F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "124_1714",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3725142F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3725143F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3725144F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3735142F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3735143F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3735144F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3745142F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3745143F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3745144F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "124_1715",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3725145F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3735145F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3745145F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "125_1709",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/18_3755128F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3755129F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3765129F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "125_1710",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3755130F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3755131F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3755132F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3765130F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3765131F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3765132F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3775131F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3775132F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "125_1711",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3755133F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3755134F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3755135F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3765133F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3765134F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3765135F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3775133F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3775134F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3775135F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "125_1712",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3755136F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3755137F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3755138F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3765136F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3765137F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3765138F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3775136F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3775137F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3775138F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "125_1713",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3755139F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3755140F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3755141F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3765139F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3765140F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3765141F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3775139F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3775140F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3775141F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "125_1714",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3755142F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3755143F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3755144F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3765142F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3765143F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3765144F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3775142F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3775143F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3775144F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "125_1715",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3755145F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3755146F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3765145F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3765146F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3775145F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3775146F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "126_1710",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/18_3785131F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3785132F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "126_1711",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3785133F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3785134F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3785135F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3795133F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3795134F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3795135F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3805134F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3805135F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "126_1712",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3785136F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3785137F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3785138F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3795136F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3795137F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3795138F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3805136F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3805137F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3805138F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "126_1713",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3785139F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3785140F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3785141F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3795139F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3795140F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3795141F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3805139F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3805140F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3805141F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "126_1714",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3785142F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3785143F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3785144F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3795142F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3795143F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3795144F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3805142F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3805143F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3805144F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "126_1715",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3785145F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3785146F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3795145F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3795146F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3805145F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3805146F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "127_1711",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3815135F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "127_1712",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3815136F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3815137F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3815138F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3825136F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3825137F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3825138F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3835138F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "127_1713",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3815139F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3815140F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3815141F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3825139F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3825140F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3825141F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3835139F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3835140F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3835141F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "127_1714",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3815142F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3815143F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3815144F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3825142F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3825143F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3825144F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3835142F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3835143F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3835144F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "127_1715",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3815145F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3815146F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3825145F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3825146F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3835145F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3835146F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "128_1713",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3845139F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3845140F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3845141F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3855139F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3855140F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3855141F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3865140F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3865141F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "128_1714",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3845142F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3845143F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3845144F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3855142F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3855143F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3855144F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3865142F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3865143F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3865144F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  },
+  {
+    "st_id": "128_1715",
+    "laz_files": [
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3845145F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3845146F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3855145F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3855146F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3865145F08_DC.laz",
+      "/scratch/tofunori/quebec-lidar-3d/raw_laz/trois_rivieres/21_3865146F08_DC.laz"
+    ],
+    "bldg_tif": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres/ref/trois_rivieres_bldg_buf1m.tif",
+    "out_dir": "/scratch/tofunori/quebec-lidar-3d/outputs/trois_rivieres",
+    "epsg": 2950
+  }
+]
