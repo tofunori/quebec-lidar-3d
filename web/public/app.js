@@ -1,5 +1,5 @@
-import { fetchCogSquarePoints, squareGeoJSON } from "/cog3d.js?v=7";
-import { PointCloudViewer } from "/viewer3d.js?v=7";
+import { fetchCogSquarePoints, squareGeoJSON } from "/cog3d.js?v=9";
+import { PointCloudViewer } from "/viewer3d.js?v=9";
 
 const R2_BASE = "https://lidar3d-data.thierrystpierre.com";
 
@@ -52,7 +52,7 @@ const state = {
   viewer3d: null,
   hoverInspect: true,
   pickSquareMode: false,
-  squareSizeM: 1200,
+  squareSizeM: 900,
   userLonLat: null,
   gpsWatchId: null
 };
@@ -583,7 +583,7 @@ async function boot() {
     $("btn-pick-square")?.classList.toggle("active", on);
     map.getCanvas().style.cursor = on ? "crosshair" : "";
     if (!on) map.getSource("pick-square")?.setData({ type: "FeatureCollection", features: [] });
-    setStatus(on ? "Cliquez n'importe où dans la zone pour ouvrir ce carré (1,2 × 1,2 km) en 3D !" : `${state.catalog.zones[state.zoneId].label} prêt`);
+    setStatus(on ? "Cliquez n'importe où dans la zone pour ouvrir ce carré (900 × 900 m (1 m natif)) en 3D !" : `${state.catalog.zones[state.zoneId].label} prêt`);
   };
   $("btn-pick-square")?.addEventListener("click", () => setPickMode(!state.pickSquareMode));
 

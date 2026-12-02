@@ -174,34 +174,38 @@ const PT_FRAG = `
   }
 `;
 
-// ==================== SOLID 3D SURFACE MESH SHADERS (with Directional Sun Lighting!) ====================
+// ==================== SOLID 3D SURFACE MESH SHADERS (Smooth Normals + AO + Real-Time GPU Cast Shadows!) ====================
 const MESH_VERT = `
   attribute float aHag;
   attribute float aTag;
-  attribute float aInten;
+  attribute float aAo;
   uniform float uZExag;
   uniform float uHalfWin;
   varying float vHag;
   varying float vTag;
-  varying float vInten;
+  varying float vAo;
   varying float vRelY;
   varying vec2 vUvOrtho;
-  varying vec3 vWorldPos;
+  varying vec2 vUvHeight;
+  varying vec3 vNormal;
   varying float vFog;
 
   void main() {
     vec3 pos = vec3(position.x, position.y * uZExag, position.z);
     vHag = aHag;
     vTag = aTag;
-    vInten = aInten;
+    vAo = aAo;
     vRelY = position.y;
-    vUvOrtho = vec2((position.x + uHalfWin) / (2.0 * uHalfWin), 1.0 - (position.z + uHalfWin) / (2.0 * uHalfWin));
-    vec4 wp = modelMatrix * vec4(pos, 1.0);
-    vWorldPos = wp.xyz;
-    vec4 mvPos = viewMatrix * wp;
+    float u = (position.x + uHalfWin) / (2.0 * uHalfWin);
+    float v = (position.z + uHalfWin) / (2.0 * uHalfWin);
+    vUvOrtho = vec2(u, 1.0 - v);
+    vUvHeight = vec2(u, v);
+    // Adjust analytical surface normal cleanly for Z exaggeration
+    vNormal = normalize(vec3(normal.x * uZExag, normal.y, normal.z * uZExag));
+    vec4 mvPos = modelViewMatrix * vec4(pos, 1.0);
     gl_Position = projectionMatrix * mvPos;
     float dist = max(-mvPos.z, 20.0);
-    vFog = clamp((dist - uHalfWin * 3.6) / (uHalfWin * 5.0), 0.0, 0.28);
+    vFog = clamp((dist - uHalfWin * 3.8) / (uHalfWin * 5.2), 0.0, 0.24);
   }
 `;
 
@@ -209,30 +213,58 @@ const MESH_FRAG = `
   uniform float uMode;
   uniform float uZMax;
   uniform float uHagMax;
+  uniform float uZExag;
+  uniform float uHalfWin;
   uniform vec3 uSunDir;
   uniform sampler2D uOrthoTex;
+  uniform sampler2D uHeightTex;
   varying float vHag;
   varying float vTag;
-  varying float vInten;
+  varying float vAo;
   varying float vRelY;
   varying vec2 vUvOrtho;
-  varying vec3 vWorldPos;
+  varying vec2 vUvHeight;
+  varying vec3 vNormal;
   varying float vFog;
   ${COLOR_FUNCS}
 
+  // Real-time GPU heightfield raymarch for crisp cast shadows from trees & roofs!
+  float castShadow(vec2 uv, float y0, vec3 L) {
+    vec2 dirUv = normalize(L.xz + vec2(1e-5)) / (2.0 * uHalfWin);
+    float slopeY = L.y / max(length(L.xz), 0.05);
+    float shadow = 1.0;
+    float distM = 2.5;
+    for (int s = 0; s < 18; s++) {
+      vec2 suv = uv + dirUv * distM;
+      if (suv.x < 0.0 || suv.x > 1.0 || suv.y < 0.0 || suv.y > 1.0) break;
+      float hSample = texture2D(uHeightTex, suv).r * uZExag;
+      float rayY = y0 + slopeY * distM;
+      if (hSample > rayY + 0.6) {
+        shadow = min(shadow, 0.42);
+        break;
+      }
+      distM *= 1.24;
+    }
+    return shadow;
+  }
+
   void main() {
-    // Crisp per-pixel geometric surface normal from screen-space derivatives (works dynamically with Z exaggeration!)
-    vec3 N = normalize(cross(dFdx(vWorldPos), dFdy(vWorldPos)));
+    vec3 N = normalize(vNormal);
     vec3 L = normalize(uSunDir);
     float diff = max(dot(N, L), 0.0);
-    float hemi = 0.5 + 0.5 * N.y; // sky-to-ground ambient bounce
-    float light = 0.52 + 0.26 * hemi + 0.58 * diff;
+    float hemi = 0.5 + 0.5 * N.y;
+    float sh = castShadow(vUvHeight, vRelY * uZExag, L);
+
+    // Subtle cool sky fill in shadows + warm sunlight on lit slopes/crowns
+    vec3 sunTint = vec3(1.04, 1.01, 0.96);
+    vec3 skyTint = vec3(0.76, 0.84, 1.00);
+    vec3 lighting = (skyTint * (0.38 + 0.24 * hemi) + sunTint * (0.68 * diff * sh)) * vAo;
 
     vec3 orthoRgb = texture2D(uOrthoTex, clamp(vUvOrtho, 0.0, 1.0)).rgb;
-    vec3 baseCol = computeModeColor(uMode, vHag, vTag, vInten, vRelY, uHagMax, uZMax, orthoRgb);
-    vec3 lit = baseCol * light;
+    vec3 baseCol = computeModeColor(uMode, vHag, vTag, vAo, vRelY, uHagMax, uZMax, orthoRgb);
+    vec3 lit = baseCol * lighting;
     vec3 finalCol = mix(lit, vec3(0.02, 0.025, 0.045), vFog);
-    gl_FragColor = vec4(finalCol, 1.0);
+    gl_FragColor = vec4(clamp(finalCol, 0.0, 1.0), 1.0);
   }
 `;
 
@@ -448,7 +480,7 @@ export class PointCloudViewer {
 
   sunVector(azDeg) {
     const az = azDeg * Math.PI / 180;
-    const alt = 38 * Math.PI / 180;
+    const alt = 28 * Math.PI / 180;
     return new THREE.Vector3(Math.cos(alt) * Math.sin(az), Math.sin(alt), -Math.cos(alt) * Math.cos(az));
   }
 
@@ -541,14 +573,23 @@ export class PointCloudViewer {
     this.points = new THREE.Points(pGeom, this.material);
     this.scene.add(this.points);
 
-    // 2. Build Solid 3D Surface Mesh with directional solar shading!
+    // 2. Build Solid 3D Surface Mesh with smooth normals, AO, and real-time GPU cast shadows!
     if (meshData) {
       const mGeom = new THREE.BufferGeometry();
       mGeom.setAttribute("position", new THREE.BufferAttribute(meshData.pos, 3));
+      mGeom.setAttribute("normal", new THREE.BufferAttribute(meshData.norm, 3));
       mGeom.setAttribute("aHag", new THREE.BufferAttribute(meshData.hag, 1));
       mGeom.setAttribute("aTag", new THREE.BufferAttribute(meshData.tag, 1));
-      mGeom.setAttribute("aInten", new THREE.BufferAttribute(meshData.inten, 1));
+      mGeom.setAttribute("aAo", new THREE.BufferAttribute(meshData.ao, 1));
       mGeom.setIndex(new THREE.BufferAttribute(meshData.indices, 1));
+
+      // Pack relHeightGrid into a Float32 RedFormat DataTexture for real-time GPU shadow raymarching
+      if (this.heightTex) this.heightTex.dispose();
+      const hTex = new THREE.DataTexture(meshData.relHeightGrid, meshData.gridN, meshData.gridN, THREE.RedFormat, THREE.FloatType);
+      hTex.minFilter = THREE.NearestFilter;
+      hTex.magFilter = THREE.NearestFilter;
+      hTex.needsUpdate = true;
+      this.heightTex = hTex;
 
       this.meshMaterial = new THREE.ShaderMaterial({
         vertexShader: MESH_VERT,
@@ -558,9 +599,10 @@ export class PointCloudViewer {
           uMode: { value: this.modeMap[this.currentMode] ?? 0 },
           uZMax: { value: meta.z_max_rel_m || 60.0 },
           uHagMax: { value: meta.hag_p99_m || 24.0 },
-          uHalfWin: { value: (meta.window_m || 1200) * 0.5 },
+          uHalfWin: { value: (meta.window_m || 900) * 0.5 },
           uSunDir: { value: this.sunVector(this.sunAzDeg) },
-          uOrthoTex: { value: this.dummyTex }
+          uOrthoTex: { value: this.dummyTex },
+          uHeightTex: { value: hTex }
         },
         side: THREE.DoubleSide
       });
